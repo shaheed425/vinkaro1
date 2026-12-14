@@ -1,0 +1,254 @@
+export interface InfrastructureCapability {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  isSampleVisual: boolean;
+  icon: 'Shield' | 'Layers' | 'Grid' | 'Building2';
+  highlights: string[];
+}
+
+export interface CoreService {
+  id: string;
+  number: string;
+  title: string;
+  shortDescription: string;
+  fullDescription: string;
+  image: string;
+  imageAlt: string;
+  isSampleVisual: boolean;
+  highlights: string[];
+  idealFor: string[];
+}
+
+const sampleCottage = '/assets/images/sample-modular-cottage.jpg';
+const sampleCafe = '/assets/images/sample-modular-cafe.jpg';
+const sampleSteelFramework = '/assets/images/sample-steel-framework.jpg';
+const sampleHeroInfrastructure = '/assets/images/sample-hero-infrastructure.jpg';
+const serviceHomestays = '/assets/images/service-homestays.jpg';
+const serviceGlamping = '/assets/images/service-glamping.jpg';
+const projectPrefabAccommodation = '/assets/images/projects/vinkaro-prefab-accommodation.jpg';
+const projectArchedSteel = '/assets/images/projects/vinkaro-arched-steel-units.jpg';
+
+export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
+  {
+    id: 'defence-security-infra',
+    title: 'Defence & Security Infrastructure',
+    description:
+      'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
+    image: projectPrefabAccommodation,
+    imageAlt: 'Prefabricated modular accommodation structure on elevated steel and concrete plinths',
+    isSampleVisual: false,
+    icon: 'Shield',
+    highlights: [
+      'Modular accommodation & field shelters',
+      'Security shelters & guard rooms',
+      'Operational support facilities',
+      'Site, safety & durability focus',
+    ],
+  },
+  {
+    id: 'basement-foundation',
+    title: 'Basement & Foundation-Related Construction',
+    description:
+      'Precision-planned basement and foundation works engineered to support modular superstructures, commercial facilities, and heavy structural loads.',
+    image: sampleHeroInfrastructure,
+    imageAlt: 'Illustrative foundation and pre-engineered steel infrastructure site',
+    isSampleVisual: true,
+    icon: 'Layers',
+    highlights: [
+      'Site-aligned foundation planning',
+      'Basement structural coordination',
+      'Interface readiness for modular units',
+      'Quality-focused execution tracking',
+    ],
+  },
+  {
+    id: 'structural-framework',
+    title: 'Structural Framework Solutions',
+    description:
+      'Heavy-duty prefabricated steel structural frameworks in customised dimensions designed for strength, dismantling, and multi-site reuse.',
+    image: sampleSteelFramework,
+    imageAlt: 'Illustrative heavy-duty prefabricated modular steel structural framework',
+    isSampleVisual: true,
+    icon: 'Grid',
+    highlights: [
+      'Customised modular steel frame sizes',
+      'Dismantling and reassembly flexibility',
+      'Easy transport across sites',
+      'Long-term reusable structural asset',
+    ],
+  },
+  {
+    id: 'prefab-infrastructure',
+    title: 'Prefabricated Infrastructure & PEB Integration',
+    description:
+      'Coordinating Pre-Engineered Building (PEB) systems and prefabricated unit integration for rapid, reliable commercial and institutional deployment.',
+    image: sampleCafe,
+    imageAlt: 'Illustrative prefabricated commercial and infrastructure pavilion',
+    isSampleVisual: true,
+    icon: 'Building2',
+    highlights: [
+      'PEB structural system coordination',
+      'Prefabricated module integration',
+      'Vendor & fabricator alignment',
+      'Reduced on-site disruption',
+    ],
+  },
+];
+
+export const CORE_SERVICES: CoreService[] = [
+  {
+    id: 'tiny-houses',
+    number: '01',
+    title: 'Tiny Houses & Permanent Living',
+    shortDescription:
+      'Modern, comfortable and practical modular homes designed for permanent living, weekend retreats and independent lifestyles.',
+    fullDescription:
+      'Modern, comfortable and practical modular homes designed for permanent living, weekend retreats and independent lifestyles—built with factory-precision envelopes and practical interior layouts.',
+    image: sampleCottage,
+    imageAlt: 'Modern modular tiny house and permanent living structure',
+    isSampleVisual: true,
+    highlights: [
+      'Compact & permanent living layouts',
+      'Weekend retreats & studio homes',
+      'Insulated, weather-resilient construction',
+      'Faster site installation',
+    ],
+    idealFor: ['Homeowners', 'Landowners', 'Independent living'],
+  },
+  {
+    id: 'modular-cottages',
+    number: '02',
+    title: 'Prefabricated Cottages & Farmhouses',
+    shortDescription:
+      'Custom-designed cottages, farmhouses and holiday homes integrating structural systems, insulated panels and modern interior finishes.',
+    fullDescription:
+      'Custom-designed cottages, farmhouses and holiday homes integrating structural systems, insulated panels and modern interior finishes tailored to your land and lifestyle.',
+    image: serviceHomestays,
+    imageAlt: 'Prefabricated cottages and farmhouses with timber decks',
+    isSampleVisual: false,
+    highlights: [
+      'Custom-designed cottages & farmhouses',
+      'Structural steel & insulated panel systems',
+      'Modern interior finishes',
+      'Tailored exterior & deck coordination',
+    ],
+    idealFor: ['Estate owners', 'Private retreats', 'Holiday homes'],
+  },
+  {
+    id: 'tourism-hospitality',
+    number: '03',
+    title: 'Tourism & Hospitality Developments',
+    shortDescription:
+      'Boutique cottages, homestays, eco-resorts, glamping units and modular villas designed to support tourism and hospitality businesses.',
+    fullDescription:
+      'Boutique cottages, homestays, eco-resorts, glamping units and modular villas designed to support tourism and hospitality businesses—transforming scenic plots into income-generating destinations.',
+    image: serviceGlamping,
+    imageAlt: 'Tourism & hospitality glamping domes and eco-resort villas',
+    isSampleVisual: false,
+    highlights: [
+      'Boutique cottages & homestays',
+      'Eco-resorts & tourism villas',
+      'Glamping units & nature retreats',
+      'Phased expansion capability',
+    ],
+    idealFor: ['Resort developers', 'Homestay operators', 'Tourism investors'],
+  },
+  {
+    id: 'modular-cafes',
+    number: '04',
+    title: 'Modular Cafés & Commercial Spaces',
+    shortDescription:
+      'Drive-in cafés, coffee shops, food outlets, retail spaces and customised commercial establishments with efficient construction solutions.',
+    fullDescription:
+      'Drive-in cafés, coffee shops, food outlets, retail spaces and customised commercial establishments with efficient construction solutions engineered for fast launch and strong visual appeal.',
+    image: sampleCafe,
+    imageAlt: 'Modular drive-in café and commercial retail pavilion',
+    isSampleVisual: true,
+    highlights: [
+      'Drive-in cafés & coffee shops',
+      'Food outlets & retail spaces',
+      'Relocatable commercial footprints',
+      'Efficient, fast-track execution',
+    ],
+    idealFor: ['F&B brands', 'Retail entrepreneurs', 'Commercial plots'],
+  },
+  {
+    id: 'defence-security',
+    number: '05',
+    title: 'Defence & Security Infrastructure',
+    shortDescription:
+      'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
+    fullDescription:
+      'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
+    image: projectPrefabAccommodation,
+    imageAlt: 'Prefabricated modular accommodation for defence and security establishments',
+    isSampleVisual: false,
+    highlights: [
+      'Modular accommodation & field shelters',
+      'Security shelters & guard rooms',
+      'Operational support facilities',
+      'Site, safety & durability focus',
+    ],
+    idealFor: ['Defence establishments', 'Security agencies', 'Strategic sites'],
+  },
+  {
+    id: 'institutional-camp',
+    number: '06',
+    title: 'Institutional & Camp Accommodation',
+    shortDescription:
+      'Modular accommodation buildings, workforce housing, staff facilities, educational infrastructure and institutional buildings.',
+    fullDescription:
+      'Modular accommodation buildings, workforce housing, staff facilities, educational infrastructure and institutional buildings—delivered with dependable structural quality and practical layouts.',
+    image: projectArchedSteel,
+    imageAlt: 'Multi-unit modular camp and institutional accommodation structures',
+    isSampleVisual: false,
+    highlights: [
+      'Modular accommodation buildings',
+      'Workforce housing & staff facilities',
+      'Educational infrastructure',
+      'Scalable institutional buildings',
+    ],
+    idealFor: ['Institutions', 'Project camps', 'Educational campuses'],
+  },
+  {
+    id: 'sanitation-facilities',
+    number: '07',
+    title: 'Modular Toilets & Sanitation Facilities',
+    shortDescription:
+      'Customised prefabricated toilet blocks, washroom units, shower facilities and integrated sanitation solutions for camps, institutions and commercial establishments.',
+    fullDescription:
+      'Customised prefabricated toilet blocks, washroom units, shower facilities and integrated sanitation solutions for camps, institutions and commercial establishments.',
+    image: sampleHeroInfrastructure,
+    imageAlt: 'Modular infrastructure and prefabricated sanitation facility coordination',
+    isSampleVisual: true,
+    highlights: [
+      'Prefabricated toilet blocks & washrooms',
+      'Shower & integrated sanitation units',
+      'Easy plumbing & site hookup planning',
+      'Hygienic, durable interior surfaces',
+    ],
+    idealFor: ['Project camps', 'Institutions', 'Public & commercial venues'],
+  },
+  {
+    id: 'site-offices',
+    number: '08',
+    title: 'Site Offices & Industrial Facilities',
+    shortDescription:
+      'Portable site offices, workforce facilities, storage units and customised modular buildings for industrial and project locations.',
+    fullDescription:
+      'Portable site offices, workforce facilities, storage units and customised modular buildings for industrial and project locations—built for relocation and multi-site reusability.',
+    image: sampleSteelFramework,
+    imageAlt: 'Customised steel framework for site offices and industrial facilities',
+    isSampleVisual: true,
+    highlights: [
+      'Portable site offices & control rooms',
+      'Workforce & storage units',
+      'Customised steel & PEB buildings',
+      'Relocatable across project sites',
+    ],
+    idealFor: ['Industrial plants', 'Infrastructure sites', 'Commercial yards'],
+  },
+];
