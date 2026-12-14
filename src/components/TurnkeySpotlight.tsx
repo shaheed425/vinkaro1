@@ -66,7 +66,7 @@ export default function TurnkeySpotlight() {
           <span>Live Project Flow</span>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
           {SPOTLIGHT_ITEMS.map((item, idx) => {
             const isCurrent = idx === activeIndex;
             return (
@@ -75,7 +75,7 @@ export default function TurnkeySpotlight() {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Show ${item.label}`}
-                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all duration-300 ${
+                className={`px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-xl sm:rounded-full text-[11px] font-semibold whitespace-nowrap text-center transition-all duration-300 ${
                   isCurrent
                     ? 'bg-[#123B5D] text-white shadow-xs'
                     : 'bg-white/80 text-[#263746]/75 hover:bg-[#EAF6FD] hover:text-[#123B5D]'
