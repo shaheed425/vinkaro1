@@ -141,7 +141,7 @@ export default function Hero() {
         {/* Top Caption */}
         <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 flex justify-center md:justify-end">
           <div className="text-center md:text-right">
-            <p className="font-[family-name:var(--font-poppins)] text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-[#123B5D] drop-shadow-[0_1px_8px_rgba(255,255,255,0.9)] leading-relaxed">
+            <p className="font-[family-name:var(--font-poppins)] text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-white drop-shadow-[0_2px_10px_rgba(6,34,41,0.9)] leading-relaxed">
               PREFAB MODULAR STRUCTURES &amp;
               <br />
               STEEL INTEGRATION

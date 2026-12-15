@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import Hero from '../components/Hero';
 import TurnkeySpotlight from '../components/TurnkeySpotlight';
+import ServiceImageSlider from '../components/ServiceImageSlider';
 import SectionTitle from '../components/SectionTitle';
 import ServiceCard from '../components/ServiceCard';
 import SteelFrameworkShowcase from '../components/SteelFrameworkShowcase';
@@ -69,16 +70,16 @@ export default function HomePage() {
               transition={{ duration: 0.5 }}
               className="lg:col-span-6"
             >
-              <div className="relative overflow-hidden rounded-3xl border border-[#123B5D]/10 shadow-lg">
-                <img
-                  src="/assets/images/sample-modular-cottage.jpg"
-                  alt="Modular architectural integration concept"
-                  loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+              <div className="relative overflow-hidden rounded-3xl border border-[#123B5D]/10 shadow-lg aspect-[4/3] w-full bg-[#EAF6FD]">
+                <ServiceImageSlider
+                  images={[
+                    '/assets/images/sample-modular-cottage.jpg',
+                    '/assets/images/intro-slide-2.jpg',
+                    '/assets/images/intro-slide-3.jpg',
+                    '/assets/images/intro-slide-4.jpg',
+                  ]}
+                  alt="Modular architectural integration concepts"
                 />
-                <div className="absolute bottom-4 right-4 rounded-lg bg-[#123B5D]/85 backdrop-blur-sm px-3 py-1.5 text-xs font-medium text-white">
-                  Illustrative Modular Concept
-                </div>
               </div>
             </motion.div>
 

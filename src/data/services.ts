@@ -16,20 +16,22 @@ export interface CoreService {
   shortDescription: string;
   fullDescription: string;
   image: string;
+  images?: string[];
   imageAlt: string;
   isSampleVisual: boolean;
   highlights: string[];
   idealFor: string[];
 }
 
-const sampleCottage = '/assets/images/sample-modular-cottage.jpg';
 const sampleCafe = '/assets/images/sample-modular-cafe.jpg';
 const sampleSteelFramework = '/assets/images/sample-steel-framework.jpg';
 const sampleHeroInfrastructure = '/assets/images/sample-hero-infrastructure.jpg';
 const serviceHomestays = '/assets/images/service-homestays.jpg';
 const serviceGlamping = '/assets/images/service-glamping.jpg';
 const projectPrefabAccommodation = '/assets/images/projects/vinkaro-prefab-accommodation.jpg';
+const projectCraneInstallation = '/assets/images/projects/vinkaro-crane-installation.jpg';
 const projectArchedSteel = '/assets/images/projects/vinkaro-arched-steel-units.jpg';
+const heroCenterModular = '/assets/images/hero/hero-center-modular-2story.jpg';
 
 export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
   {
@@ -53,9 +55,9 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
     title: 'Basement & Foundation-Related Construction',
     description:
       'Precision-planned basement and foundation works engineered to support modular superstructures, commercial facilities, and heavy structural loads.',
-    image: sampleHeroInfrastructure,
-    imageAlt: 'Illustrative foundation and pre-engineered steel infrastructure site',
-    isSampleVisual: true,
+    image: projectCraneInstallation,
+    imageAlt: 'On-site crane lifting and foundation base integration for modular units',
+    isSampleVisual: false,
     icon: 'Layers',
     highlights: [
       'Site-aligned foundation planning',
@@ -69,9 +71,9 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
     title: 'Structural Framework Solutions',
     description:
       'Heavy-duty prefabricated steel structural frameworks in customised dimensions designed for strength, dismantling, and multi-site reuse.',
-    image: sampleSteelFramework,
-    imageAlt: 'Illustrative heavy-duty prefabricated modular steel structural framework',
-    isSampleVisual: true,
+    image: projectArchedSteel,
+    imageAlt: 'Customised steel-ribbed modular structural frameworks',
+    isSampleVisual: false,
     icon: 'Grid',
     highlights: [
       'Customised modular steel frame sizes',
@@ -85,8 +87,8 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
     title: 'Prefabricated Infrastructure & PEB Integration',
     description:
       'Coordinating Pre-Engineered Building (PEB) systems and prefabricated unit integration for rapid, reliable commercial and institutional deployment.',
-    image: sampleCafe,
-    imageAlt: 'Illustrative prefabricated commercial and infrastructure pavilion',
+    image: heroCenterModular,
+    imageAlt: 'Two-story prefabricated steel and glass modular infrastructure',
     isSampleVisual: true,
     icon: 'Building2',
     highlights: [
@@ -98,18 +100,24 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
   },
 ];
 
+const tinyHouse1 = '/assets/images/tiny-house-1.jpg';
+const tinyHouse2 = '/assets/images/tiny-house-2.jpg';
+const tinyHouse3 = '/assets/images/tiny-house-3.jpg';
+const projectArchedPod = '/assets/images/projects/vinkaro-arched-pod-finished.jpg';
+
 export const CORE_SERVICES: CoreService[] = [
   {
     id: 'tiny-houses',
     number: '01',
-    title: 'Tiny Houses & Permanent Living',
+    title: 'Tiny Houses – A Better Way to Live',
     shortDescription:
-      'Modern, comfortable and practical modular homes designed for permanent living, weekend retreats and independent lifestyles.',
+      'Smart, stylish and affordable modular homes designed for anyone seeking comfortable, independent permanent living. Your Space. Your Comfort. Your Own Way of Living.',
     fullDescription:
-      'Modern, comfortable and practical modular homes designed for permanent living, weekend retreats and independent lifestyles—built with factory-precision envelopes and practical interior layouts.',
-    image: sampleCottage,
-    imageAlt: 'Modern modular tiny house and permanent living structure',
-    isSampleVisual: true,
+      'Smart, stylish and affordable modular homes designed for anyone seeking comfortable, independent permanent living. Your Space. Your Comfort. Your Own Way of Living.',
+    image: tinyHouse1,
+    images: [tinyHouse1, tinyHouse2, tinyHouse3, projectArchedPod],
+    imageAlt: 'Smart, stylish and affordable modular tiny house for independent permanent living',
+    isSampleVisual: false,
     highlights: [
       'Compact & permanent living layouts',
       'Weekend retreats & studio homes',

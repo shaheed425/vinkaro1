@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { CoreService } from '../data/services';
+import ServiceImageSlider from './ServiceImageSlider';
 
 interface ServiceCardProps {
   service: CoreService;
@@ -25,13 +26,17 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
       className="group max-lg:sticky flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-[#123B5D]/8 shadow-[0_8px_30px_rgb(18,59,93,0.04)] max-lg:shadow-[0_-10px_30px_-10px_rgba(18,59,93,0.18)] transition-all duration-300 lg:hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(18,59,93,0.12)] hover:ring-[#65BDF0]/50"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAF6FD]">
-        <img
-          src={service.image}
-          alt={service.imageAlt}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#123B5D]/35 via-transparent to-transparent opacity-50" />
+        {service.images && service.images.length > 1 ? (
+          <ServiceImageSlider images={service.images} alt={service.imageAlt} />
+        ) : (
+          <img
+            src={service.image}
+            alt={service.imageAlt}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#123B5D]/35 via-transparent to-transparent opacity-50 pointer-events-none" />
         <span className="absolute top-4 left-4 inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-xs font-extrabold tracking-wider text-[#123B5D] shadow-xs">
           {service.number}
         </span>

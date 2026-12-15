@@ -10,7 +10,7 @@ interface SteelFrameworkShowcaseProps {
   compact?: boolean;
 }
 
-const sampleSteelFramework = '/assets/images/sample-steel-framework.jpg';
+const sampleSteelFramework = '/assets/images/customised-steel-structure.jpg';
 const warrantyBadge = '/assets/images/vinkaro-warranty-badge.jpg';
 
 export default function SteelFrameworkShowcase({ compact = false }: SteelFrameworkShowcaseProps) {
@@ -56,19 +56,19 @@ export default function SteelFrameworkShowcase({ compact = false }: SteelFramewo
             className="lg:col-span-7 flex flex-col gap-6"
           >
             <div className="relative overflow-hidden rounded-2xl border border-[#123B5D]/12 bg-white shadow-sm">
-              <div className="aspect-[16/10] w-full overflow-hidden">
+              <div className="w-full overflow-hidden bg-white">
                 <img
                   src={sampleSteelFramework}
-                  alt="Customised heavy-duty prefabricated steel structural framework"
+                  alt="Customised Steel Structure — Designed and Fabricated to Your Requirement with Bolted Connection, Welded Joint, and Column Base"
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="w-full h-auto object-contain"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 bg-[#123B5D] px-5 py-3 text-white text-xs">
                 <span className="font-semibold tracking-wide">
-                  Customised Prefabricated Modular Steel Framework
+                  Customised Steel Structure — Designed &amp; Fabricated to Your Requirement
                 </span>
-                <span className="text-[#65BDF0]">Illustrative Structural Visual</span>
+                <span className="text-[#65BDF0]">Heavy-Duty Structural Framework</span>
               </div>
             </div>
 

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import CTASection from '../../components/CTASection';
+import ServiceImageSlider from '../../components/ServiceImageSlider';
 import { CORE_SERVICES } from '../../data/services';
 
 export const metadata: Metadata = {
@@ -34,12 +35,16 @@ export default function ServicesPage() {
               >
                 <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : ''}`}>
                   <div className="relative overflow-hidden rounded-2xl bg-[#EAF6FD] aspect-[4/3]">
-                    <img
-                      src={service.image}
-                      alt={service.imageAlt}
-                      loading="lazy"
-                      className="h-full w-full object-cover"
-                    />
+                    {service.images && service.images.length > 1 ? (
+                      <ServiceImageSlider images={service.images} alt={service.imageAlt} />
+                    ) : (
+                      <img
+                        src={service.image}
+                        alt={service.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    )}
                     <span className="absolute top-4 left-4 rounded-lg bg-white/95 px-3 py-1 text-xs font-extrabold text-[#123B5D] shadow-sm border border-[#C58A25]/30">
                       Service {service.number}
                     </span>
