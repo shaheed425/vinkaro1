@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
-import { MapPin, Phone, MessageSquare } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageSquare } from 'lucide-react';
 import PageHeader from '../../components/PageHeader';
 import ContactForm from '../../components/ContactForm';
 import { COMPANY } from '../../data/company';
@@ -70,6 +70,21 @@ export default function ContactPage() {
                       className="mt-1.5 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#20BD5A] transition-colors"
                     >
                       <span>Chat on WhatsApp ({COMPANY.contact.whatsapp})</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 pt-4 border-t border-[#123B5D]/10">
+                  <Mail className="h-5 w-5 text-[#65BDF0] shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#123B5D]">
+                      Email
+                    </h3>
+                    <a
+                      href={COMPANY.contact.emailHref}
+                      className="mt-1 inline-block text-sm font-semibold text-[#123B5D] hover:text-[#C58A25] transition-colors"
+                    >
+                      {COMPANY.contact.email}
                     </a>
                   </div>
                 </div>

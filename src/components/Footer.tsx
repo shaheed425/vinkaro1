@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { MapPin, Phone, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Mail, ArrowUpRight } from 'lucide-react';
 import VinkaroLogo from './VinkaroLogo';
 import { COMPANY } from '../data/company';
 
@@ -101,6 +101,16 @@ export default function Footer() {
                 className="font-medium text-white hover:text-[#65BDF0] transition-colors"
               >
                 {COMPANY.contact.phone}
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+              <Mail className="h-4 w-4 text-[#65BDF0] shrink-0" />
+              <a
+                href={COMPANY.contact.emailHref}
+                className="font-medium text-white hover:text-[#65BDF0] transition-colors truncate"
+              >
+                {COMPANY.contact.email}
               </a>
             </div>
 

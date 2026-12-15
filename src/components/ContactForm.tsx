@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Send, AlertCircle, Copy, Check, MessageCircle } from 'lucide-react';
+import { Send, AlertCircle } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { COMPANY } from '../data/company';
 
@@ -9,11 +9,14 @@ const CATEGORIES = [
   'Heavy-Duty Basement & Infrastructure Works',
   'Basement & Foundation Construction',
   'Steel Structural Framework (Customised)',
-  'Modular Cottages & Farmhouses',
-  'Modular Cafés & Drive-in Cafés',
-  'Homestays & Boutique Cottages',
-  'Eco Resorts & Tourism Villas',
-  'Glamping & Weekend Retreats',
+  'Tiny Houses – A Better Way to Live',
+  'Prefabricated Cottages & Farmhouses',
+  'Tourism & Hospitality Developments',
+  'Modular Cafés & Commercial Spaces',
+  'Defence & Security Infrastructure',
+  'Institutional & Camp Accommodation',
+  'Modular Toilets & Sanitation Facilities',
+  'Site Offices & Industrial Facilities',
   'PEB & Prefabricated Integration',
   'Other Project Enquiry',
 ];
@@ -48,28 +51,17 @@ export default function ContactForm() {
     return { ...INITIAL_STATE, category: match || '' };
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [preparedSummary, setPreparedSummary] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (!form.name.trim() || form.name.trim().length < 2) {
       next.name = 'Please enter your full name.';
     }
-    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      next.email = 'Please enter a valid email address.';
-    }
     if (!form.phone.trim() || form.phone.replace(/\D/g, '').length < 8) {
-      next.phone = 'Please enter a valid phone number.';
+      next.phone = 'Please enter a valid mobile number.';
     }
-    if (!form.category) {
-      next.category = 'Please select a project category.';
-    }
-    if (!form.location.trim()) {
-      next.location = 'Please enter the project location (city / state).';
-    }
-    if (!form.message.trim() || form.message.trim().length < 10) {
-      next.message = 'Please share a brief description of your project (min. 10 characters).';
+    if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      next.email = 'Please enter a valid email address.';
     }
     return next;
   };
@@ -81,9 +73,6 @@ export default function ContactForm() {
       setForm((prev) => ({ ...prev, [field]: value }));
       if (errors[field]) {
         setErrors((prev) => ({ ...prev, [field]: undefined }));
-      }
-      if (preparedSummary) {
-        setPreparedSummary(null);
       }
     };
 
@@ -98,26 +87,17 @@ export default function ContactForm() {
     const summary = [
       `VINKARO Project Enquiry`,
       `Name: ${form.name.trim()}`,
-      `Email: ${form.email.trim()}`,
-      `Phone: ${form.phone.trim()}`,
-      `Category: ${form.category}`,
-      `Location: ${form.location.trim()}`,
-      `Details: ${form.message.trim()}`,
-    ].join('\n');
+      `Mobile: ${form.phone.trim()}`,
+      form.email.trim() ? `Email: ${form.email.trim()}` : null,
+      form.category ? `Category: ${form.category}` : null,
+      form.location.trim() ? `Location: ${form.location.trim()}` : null,
+      form.message.trim() ? `Details: ${form.message.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    setPreparedSummary(summary);
-    setCopied(false);
-  };
-
-  const handleCopy = async () => {
-    if (!preparedSummary) return;
-    try {
-      await navigator.clipboard.writeText(preparedSummary);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch {
-      // Clipboard API unavailable
-    }
+    const whatsappUrl = `https://wa.me/${COMPANY.contact.whatsappNumber}?text=${encodeURIComponent(summary)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -130,7 +110,7 @@ export default function ContactForm() {
         Project Enquiry Form
       </h3>
       <p className="mt-1.5 text-sm text-[#263746]/80">
-        Share your site location and project requirements to begin a planning discussion.
+        Share your name and mobile number to send your project enquiry directly on WhatsApp.
       </p>
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -158,7 +138,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="enquiry-email" className="block text-xs font-bold uppercase tracking-wider text-[#123B5D] mb-1.5">
-            Email Address *
+            Email Address <span className="font-normal text-[#263746]/60">(Optional)</span>
           </label>
           <input
             id="enquiry-email"
@@ -180,7 +160,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="enquiry-phone" className="block text-xs font-bold uppercase tracking-wider text-[#123B5D] mb-1.5">
-            Phone Number *
+            Mobile Number *
           </label>
           <input
             id="enquiry-phone"
@@ -202,7 +182,7 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="enquiry-location" className="block text-xs font-bold uppercase tracking-wider text-[#123B5D] mb-1.5">
-            Project Location *
+            Project Location <span className="font-normal text-[#263746]/60">(Optional)</span>
           </label>
           <input
             id="enquiry-location"
@@ -210,29 +190,19 @@ export default function ContactForm() {
             value={form.location}
             onChange={handleChange('location')}
             placeholder="City / District / State"
-            className={`w-full rounded-xl border px-4 py-3 text-sm text-[#123B5D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#65BDF0] ${
-              errors.location ? 'border-red-500 bg-red-50/40' : 'border-[#123B5D]/15 bg-[#EAF6FD]/25'
-            }`}
+            className="w-full rounded-xl border border-[#123B5D]/15 bg-[#EAF6FD]/25 px-4 py-3 text-sm text-[#123B5D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#65BDF0]"
           />
-          {errors.location && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
-              <AlertCircle className="h-3.5 w-3.5" />
-              <span>{errors.location}</span>
-            </p>
-          )}
         </div>
 
         <div className="sm:col-span-2">
           <label htmlFor="enquiry-category" className="block text-xs font-bold uppercase tracking-wider text-[#123B5D] mb-1.5">
-            Project Category *
+            Project Category <span className="font-normal text-[#263746]/60">(Optional)</span>
           </label>
           <select
             id="enquiry-category"
             value={form.category}
             onChange={handleChange('category')}
-            className={`w-full rounded-xl border px-4 py-3 text-sm text-[#123B5D] focus:outline-none focus:ring-2 focus:ring-[#65BDF0] ${
-              errors.category ? 'border-red-500 bg-red-50/40' : 'border-[#123B5D]/15 bg-[#EAF6FD]/25'
-            }`}
+            className="w-full rounded-xl border border-[#123B5D]/15 bg-[#EAF6FD]/25 px-4 py-3 text-sm text-[#123B5D] focus:outline-none focus:ring-2 focus:ring-[#65BDF0]"
           >
             <option value="">Select a project category</option>
             {CATEGORIES.map((cat) => (
@@ -241,17 +211,11 @@ export default function ContactForm() {
               </option>
             ))}
           </select>
-          {errors.category && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
-              <AlertCircle className="h-3.5 w-3.5" />
-              <span>{errors.category}</span>
-            </p>
-          )}
         </div>
 
         <div className="sm:col-span-2">
           <label htmlFor="enquiry-message" className="block text-xs font-bold uppercase tracking-wider text-[#123B5D] mb-1.5">
-            Project Requirements *
+            Project Requirements <span className="font-normal text-[#263746]/60">(Optional)</span>
           </label>
           <textarea
             id="enquiry-message"
@@ -259,53 +223,10 @@ export default function ContactForm() {
             value={form.message}
             onChange={handleChange('message')}
             placeholder="Tell us about your site, approximate timeline, and structural or modular requirements..."
-            className={`w-full rounded-xl border px-4 py-3 text-sm text-[#123B5D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#65BDF0] ${
-              errors.message ? 'border-red-500 bg-red-50/40' : 'border-[#123B5D]/15 bg-[#EAF6FD]/25'
-            }`}
+            className="w-full rounded-xl border border-[#123B5D]/15 bg-[#EAF6FD]/25 px-4 py-3 text-sm text-[#123B5D] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#65BDF0]"
           />
-          {errors.message && (
-            <p className="mt-1 flex items-center gap-1 text-xs text-red-600">
-              <AlertCircle className="h-3.5 w-3.5" />
-              <span>{errors.message}</span>
-            </p>
-          )}
         </div>
       </div>
-
-      {preparedSummary && (
-        <div className="mt-6 rounded-xl border border-[#65BDF0]/50 bg-[#EAF6FD] p-4 text-sm text-[#123B5D]">
-          <div className="flex items-start gap-2.5">
-            <MessageCircle className="h-5 w-5 text-[#123B5D] shrink-0 mt-0.5" />
-            <div className="flex-1">
-              <p className="font-semibold">
-                Your enquiry brief is ready to send via WhatsApp.
-              </p>
-              <p className="mt-1 text-xs text-[#263746]/85">
-                Click below to open WhatsApp with your project details pre-filled, or copy the formatted brief.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2.5">
-                <a
-                  href={`https://wa.me/${COMPANY.contact.whatsappNumber}?text=${encodeURIComponent(preparedSummary)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#20BD5A] transition-colors"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  <span>Send via WhatsApp</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#123B5D] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#1A4E7A] transition-colors"
-                >
-                  {copied ? <Check className="h-3.5 w-3.5 text-[#65BDF0]" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copied ? 'Enquiry Brief Copied' : 'Copy Enquiry Brief'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       <div className="mt-6">
         <button

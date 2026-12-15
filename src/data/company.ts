@@ -46,8 +46,8 @@ export const COMPANY = {
     phoneHref: 'tel:+919745201515',
     whatsapp: '+91 97452 01515',
     whatsappNumber: '919745201515',
-    email: null as string | null,
-    emailPlaceholder: 'Official email address (pending update)',
+    email: 'vinkaroindia@gmail.com',
+    emailHref: 'mailto:vinkaroindia@gmail.com',
   },
   operatingFocus: {
     privateCommercial: {

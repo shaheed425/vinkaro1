@@ -17,6 +17,7 @@ import {
   MapPin,
   Globe2,
   Phone,
+  Mail,
   Compass,
   type LucideIcon,
 } from 'lucide-react';
@@ -585,6 +586,21 @@ export default function HomePage() {
                         Chat on WhatsApp
                       </a>
                     </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 pt-4 border-t border-[#123B5D]/10">
+                  <Mail className="h-5 w-5 text-[#65BDF0] shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#123B5D]">
+                      Email
+                    </h4>
+                    <a
+                      href={COMPANY.contact.emailHref}
+                      className="mt-1 inline-block text-sm font-semibold text-[#123B5D] hover:text-[#C58A25] transition-colors"
+                    >
+                      {COMPANY.contact.email}
+                    </a>
                   </div>
                 </div>
               </div>
