@@ -64,13 +64,13 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-3xl border border-[#123B5D]/10 shadow-lg">
                 <img
-                  src="/assets/images/sample-hero-infrastructure.jpg"
-                  alt="Modular steel and foundation infrastructure coordination"
+                  src="/assets/images/about-planning-studio.jpg"
+                  alt="VINKARO modular planning studio with architectural blueprints and steel cross-section samples"
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="absolute bottom-4 right-4 rounded-lg bg-[#123B5D]/85 px-3 py-1.5 text-xs font-medium text-white">
-                  Illustrative Infrastructure Visual
+                  Planning &amp; Integration Studio
                 </div>
               </div>
             </div>

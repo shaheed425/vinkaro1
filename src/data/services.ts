@@ -25,13 +25,15 @@ export interface CoreService {
 
 const sampleCafe = '/assets/images/sample-modular-cafe.jpg';
 const sampleSteelFramework = '/assets/images/sample-steel-framework.jpg';
-const sampleHeroInfrastructure = '/assets/images/sample-hero-infrastructure.jpg';
+const sampleBasementFoundation = '/assets/images/sample-basement-foundation.jpg';
+const infraPebFacility = '/assets/images/infra-peb-facility.jpg';
 const serviceHomestays = '/assets/images/service-homestays.jpg';
 const serviceGlamping = '/assets/images/service-glamping.jpg';
+const serviceSanitation = '/assets/images/service-sanitation.jpg';
+const serviceSiteOffice = '/assets/images/service-site-office.jpg';
 const projectPrefabAccommodation = '/assets/images/projects/vinkaro-prefab-accommodation.jpg';
 const projectCraneInstallation = '/assets/images/projects/vinkaro-crane-installation.jpg';
 const projectArchedSteel = '/assets/images/projects/vinkaro-arched-steel-units.jpg';
-const heroCenterModular = '/assets/images/hero/hero-center-modular-2story.jpg';
 
 export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
   {
@@ -55,9 +57,9 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
     title: 'Basement & Foundation-Related Construction',
     description:
       'Precision-planned basement and foundation works engineered to support modular superstructures, commercial facilities, and heavy structural loads.',
-    image: projectCraneInstallation,
-    imageAlt: 'On-site crane lifting and foundation base integration for modular units',
-    isSampleVisual: false,
+    image: sampleBasementFoundation,
+    imageAlt: 'Reinforced concrete basement and foundation construction site',
+    isSampleVisual: true,
     icon: 'Layers',
     highlights: [
       'Site-aligned foundation planning',
@@ -71,9 +73,9 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
     title: 'Structural Framework Solutions',
     description:
       'Heavy-duty prefabricated steel structural frameworks in customised dimensions designed for strength, dismantling, and multi-site reuse.',
-    image: projectArchedSteel,
-    imageAlt: 'Customised steel-ribbed modular structural frameworks',
-    isSampleVisual: false,
+    image: sampleSteelFramework,
+    imageAlt: 'Heavy-duty prefabricated modular steel structural framework',
+    isSampleVisual: true,
     icon: 'Grid',
     highlights: [
       'Customised modular steel frame sizes',
@@ -87,8 +89,8 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
     title: 'Prefabricated Infrastructure & PEB Integration',
     description:
       'Coordinating Pre-Engineered Building (PEB) systems and prefabricated unit integration for rapid, reliable commercial and institutional deployment.',
-    image: heroCenterModular,
-    imageAlt: 'Two-story prefabricated steel and glass modular infrastructure',
+    image: infraPebFacility,
+    imageAlt: 'Modern Pre-Engineered Building (PEB) institutional and commercial facility',
     isSampleVisual: true,
     icon: 'Building2',
     highlights: [
@@ -191,8 +193,8 @@ export const CORE_SERVICES: CoreService[] = [
       'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
     fullDescription:
       'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
-    image: projectPrefabAccommodation,
-    imageAlt: 'Prefabricated modular accommodation for defence and security establishments',
+    image: projectCraneInstallation,
+    imageAlt: 'Crane lifting and rapid site deployment of modular shelter units',
     isSampleVisual: false,
     highlights: [
       'Modular accommodation & field shelters',
@@ -229,8 +231,8 @@ export const CORE_SERVICES: CoreService[] = [
       'Customised prefabricated toilet blocks, washroom units, shower facilities and integrated sanitation solutions for camps, institutions and commercial establishments.',
     fullDescription:
       'Customised prefabricated toilet blocks, washroom units, shower facilities and integrated sanitation solutions for camps, institutions and commercial establishments.',
-    image: sampleHeroInfrastructure,
-    imageAlt: 'Modular infrastructure and prefabricated sanitation facility coordination',
+    image: serviceSanitation,
+    imageAlt: 'Modern prefabricated modular sanitation and restroom facility',
     isSampleVisual: true,
     highlights: [
       'Prefabricated toilet blocks & washrooms',
@@ -248,8 +250,8 @@ export const CORE_SERVICES: CoreService[] = [
       'Portable site offices, workforce facilities, storage units and customised modular buildings for industrial and project locations.',
     fullDescription:
       'Portable site offices, workforce facilities, storage units and customised modular buildings for industrial and project locations—built for relocation and multi-site reusability.',
-    image: sampleSteelFramework,
-    imageAlt: 'Customised steel framework for site offices and industrial facilities',
+    image: serviceSiteOffice,
+    imageAlt: 'Portable dark navy and white prefabricated modular site office cabin',
     isSampleVisual: true,
     highlights: [
       'Portable site offices & control rooms',
