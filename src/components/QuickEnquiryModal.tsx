@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { X, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { COMPANY } from '../data/company';
 
-const SESSION_KEY = 'vinkaro_quick_enquiry_dismissed';
+const SESSION_KEY = 'vinkaro_quick_enquiry_submitted';
 
 export default function QuickEnquiryModal() {
   const [open, setOpen] = useState(false);
@@ -12,7 +12,7 @@ export default function QuickEnquiryModal() {
   const [phone, setPhone] = useState('');
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
 
-  const dismiss = useCallback(() => {
+  const completeAndUnlock = useCallback(() => {
     setOpen(false);
     try {
       sessionStorage.setItem(SESSION_KEY, '1');
@@ -30,23 +30,20 @@ export default function QuickEnquiryModal() {
       // Ignore storage access errors in restricted browsing contexts.
     }
 
-    const timer = window.setTimeout(() => {
+    const raf = window.requestAnimationFrame(() => {
       setOpen(true);
-    }, 900);
-
-    return () => window.clearTimeout(timer);
+    });
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        dismiss();
-      }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, dismiss]);
+  }, [open]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -77,40 +74,28 @@ export default function QuickEnquiryModal() {
     )}`;
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    dismiss();
+    completeAndUnlock();
   };
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quick-enquiry-title"
-      onClick={dismiss}
     >
-      <div
-        className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#C9A44C]/30 bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#C9A44C]/40 bg-white shadow-2xl">
         <div className="bg-gradient-to-r from-[#123B5D] to-[#0F5A46] px-5 py-4 text-white">
-          <button
-            type="button"
-            onClick={dismiss}
-            aria-label="Close quick enquiry popup"
-            className="absolute right-3.5 top-3.5 inline-flex h-8 w-8 items-center justify-center rounded-lg text-white/80 transition hover:bg-white/15 hover:text-white"
-          >
-            <X className="h-4.5 w-4.5" />
-          </button>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E6C675]">
             {COMPANY.shortName} Quick Enquiry
           </p>
           <h2 id="quick-enquiry-title" className="mt-1 text-lg font-bold leading-snug text-white">
             Connect Directly on WhatsApp
           </h2>
-          <p className="mt-0.5 text-xs text-white/80">
-            Share your name and phone number to start an instant WhatsApp chat.
+          <p className="mt-0.5 text-xs text-white/85">
+            Enter your name and phone number to continue to the website.
           </p>
         </div>
 
