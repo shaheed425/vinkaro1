@@ -21,12 +21,14 @@ export const COMPANY = {
   shortName: 'VINKARO',
   tagline: 'Built on Trust. Designed for Life.',
   subHeadline: 'YOUR TURNKEY PROJECT PARTNER. ONE POINT. COMPLETE SOLUTION.',
+  designIntro:
+    'VINKARO develops its own designs and concepts, which are manufactured and executed in collaboration with qualified manufacturers, OEM partners and specialised fabricators.',
   turnkeyLead:
     'From initial concept and planning to manufacturer integration, project coordination and execution.',
   positioning:
     'YOUR TURNKEY PROJECT PARTNER. ONE POINT. COMPLETE SOLUTION. From initial concept and planning to manufacturer integration, project coordination and execution.',
   roleSummary:
-    'We specialise in planning, coordinating and delivering customised modular and prefabricated solutions for residential, commercial, tourism, defence, security and institutional applications.',
+    'We specialise in planning, coordinating and delivering customised modular and prefabricated solutions for residential, commercial, tourism, hospitality and institutional applications.',
   extendedSummary:
     "From compact tiny homes and permanent living spaces to commercial buildings, hospitality facilities, camp accommodation and specialised shelters, VINKARO brings together design concepts, suitable materials, manufacturing partners and execution planning to deliver practical solutions tailored to each project's requirements.",
   commitment:
@@ -46,8 +48,10 @@ export const COMPANY = {
     phoneHref: 'tel:+919745201515',
     whatsapp: '+91 97452 01515',
     whatsappNumber: '919745201515',
-    email: 'vinkaroindia@gmail.com',
-    emailHref: 'mailto:vinkaroindia@gmail.com',
+    email: 'projects@vinkaroindia.com',
+    emailHref: 'mailto:projects@vinkaroindia.com',
+    secondaryEmail: 'vinkaroindia@gmail.com',
+    secondaryEmailHref: 'mailto:vinkaroindia@gmail.com',
   },
   operatingFocus: {
     privateCommercial: {
@@ -125,7 +129,7 @@ export const COMPANY = {
     {
       title: 'Customised Solutions for Different Applications',
       description:
-        'Purpose-built modular systems spanning residential, commercial, tourism, defence, security, and institutional needs.',
+        'Purpose-built modular systems spanning residential, commercial, tourism, hospitality, and institutional needs.',
       icon: 'Boxes',
     },
     {

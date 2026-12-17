@@ -40,11 +40,6 @@ export default function ServiceCard({ service, index = 0 }: ServiceCardProps) {
         <span className="absolute top-4 left-4 inline-flex items-center justify-center rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-xs font-extrabold tracking-wider text-[#123B5D] shadow-xs">
           {service.number}
         </span>
-        {service.isSampleVisual && (
-          <span className="absolute bottom-3 right-3 rounded-full bg-[#123B5D]/75 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-white/95">
-            Illustrative
-          </span>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">

@@ -18,7 +18,7 @@ const CORE_SERVICES = [
   { label: 'Prefabricated Cottages & Farmhouses', href: '/services#modular-cottages' },
   { label: 'Tourism & Hospitality Developments', href: '/services#tourism-hospitality' },
   { label: 'Modular Cafés & Commercial Spaces', href: '/services#modular-cafes' },
-  { label: 'Defence & Security Infrastructure', href: '/services#defence-security' },
+  { label: 'Arched Modular Cottages', href: '/services#arched-modular-cottages' },
   { label: 'Institutional & Camp Accommodation', href: '/services#institutional-camp' },
 ];
 
@@ -104,14 +104,22 @@ export default function Footer() {
               </a>
             </div>
 
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-300">
-              <Mail className="h-4 w-4 text-[#65BDF0] shrink-0" />
-              <a
-                href={COMPANY.contact.emailHref}
-                className="font-medium text-white hover:text-[#65BDF0] transition-colors truncate"
-              >
-                {COMPANY.contact.email}
-              </a>
+            <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+              <Mail className="h-4 w-4 text-[#65BDF0] shrink-0 mt-0.5" />
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <a
+                  href={COMPANY.contact.emailHref}
+                  className="font-medium text-white hover:text-[#65BDF0] transition-colors truncate"
+                >
+                  {COMPANY.contact.email}
+                </a>
+                <a
+                  href={COMPANY.contact.secondaryEmailHref}
+                  className="text-xs text-slate-300 hover:text-[#65BDF0] transition-colors truncate"
+                >
+                  {COMPANY.contact.secondaryEmail}
+                </a>
+              </div>
             </div>
 
             <div className="pt-1">

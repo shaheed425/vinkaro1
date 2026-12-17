@@ -8,9 +8,10 @@ import ServiceImageSlider from '../../components/ServiceImageSlider';
 import { CORE_SERVICES } from '../../data/services';
 
 export const metadata: Metadata = {
-  title: 'Modular & Prefabricated Services | VINKARO Modular Integration LLP',
+  title: 'Modular & Prefabricated Services',
   description:
-    'Explore VINKARO modular cottages, drive-in cafés, homestays, eco-resorts, glamping retreats, and PEB prefabricated structures.',
+    'Explore VINKARO modular cottages, tiny houses, drive-in cafés, homestays, eco-resorts, glamping retreats, sanitation blocks, and site office cabins.',
+  alternates: { canonical: '/services' },
 };
 
 export default function ServicesPage() {

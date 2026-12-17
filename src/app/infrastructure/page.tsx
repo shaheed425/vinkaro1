@@ -9,9 +9,10 @@ import CTASection from '../../components/CTASection';
 import { INFRASTRUCTURE_CAPABILITIES } from '../../data/services';
 
 export const metadata: Metadata = {
-  title: 'Infrastructure & Basement Works | VINKARO Modular Integration LLP',
+  title: 'Infrastructure & Basement Works',
   description:
-    'Heavy-duty basement & infrastructure works, foundation construction, customised steel frameworks, and prefabricated infrastructure integration.',
+    'Defence and institutional prefabricated accommodation, basement & foundation construction, customised steel frameworks, and PEB infrastructure integration.',
+  alternates: { canonical: '/infrastructure' },
 };
 
 const ICONS: Record<string, LucideIcon> = { Shield, Layers, Grid, Building2 };
@@ -22,7 +23,7 @@ export default function InfrastructurePage() {
       <PageHeader
         eyebrow="Infrastructure & Institutional Solutions"
         title="INTEGRATED INFRASTRUCTURE SOLUTIONS"
-        subtitle="VINKARO specialises in the development and delivery of prefabricated and modular accommodation solutions for defence, security and institutional establishments—alongside heavy-duty basement, foundation, and structural framework coordination."
+        subtitle="VINKARO specialises in the development and delivery of prefabricated and modular accommodation solutions for institutional, commercial, and hospitality establishments—alongside heavy-duty basement, foundation, and structural framework coordination."
         breadcrumb="Infrastructure"
       />
 

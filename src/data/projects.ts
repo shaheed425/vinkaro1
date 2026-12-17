@@ -30,9 +30,9 @@ export const PROJECT_CATEGORIES: string[] = [
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 'vinkaro-prefab-accommodation',
-    title: 'Prefabricated Modular Accommodation Unit',
+    title: 'Modular Camp House & Accommodation Unit',
     category: 'Modular Buildings',
-    type: 'Defence, Security & Institutional Accommodation',
+    type: 'Camp House & Institutional Accommodation',
     image: vinkaroPrefabAccommodation,
     isSample: false,
     summary:

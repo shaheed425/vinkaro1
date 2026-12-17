@@ -7,9 +7,10 @@ import CTASection from '../../components/CTASection';
 import { COMPANY } from '../../data/company';
 
 export const metadata: Metadata = {
-  title: 'About Us | VINKARO Modular Integration LLP',
+  title: 'About Us',
   description:
     'Learn about VINKARO Modular Integration LLP — your Planning & Execution Project Partner for modular construction, steel structures, and infrastructure solutions.',
+  alternates: { canonical: '/about' },
 };
 
 const PARTNER_PILLARS = [
@@ -73,6 +74,57 @@ export default function AboutPage() {
                   Planning &amp; Integration Studio
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14 sm:py-20 bg-[#123B5D] text-white border-y border-[#C58A25]/30">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#E8B85A]">
+                <span className="h-0.5 w-6 bg-[#E8B85A] rounded-full" />
+                VINKARO
+              </span>
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+                YOUR TURNKEY SINGLE-POINT PROJECT PARTNER
+              </h2>
+              <p className="text-base sm:text-lg font-medium text-[#EAF6FD] leading-relaxed">
+                VINKARO creates intelligent, future-ready and adaptable spaces through innovative design, strategic integration, sustainable solutions and trusted execution.
+              </p>
+              <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+                We develop our own design concepts and customised solutions, bringing them to life through collaboration with qualified manufacturers, certified OEM partners and specialised fabricators. By integrating creative design, manufacturing expertise, technical capabilities and project coordination, VINKARO delivers functional, aesthetic and future-ready modular solutions.
+              </p>
+              <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed">
+                As a Turnkey Single-Point Project Partner, VINKARO provides a coordinated approach from concept and design to manufacturing, integration and project delivery.
+              </p>
+              <p className="pt-2 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#E8B85A]">
+                VINKARO MODULAR INTEGRATION — Built on Trust. Designed for Life.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl bg-white/8 border border-white/15 p-6 sm:p-8 backdrop-blur-xs">
+              <h3 className="font-heading text-sm font-bold uppercase tracking-[0.16em] text-[#E8B85A]">
+                Our Solutions
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {[
+                  'Modular Cottages & Farmhouses',
+                  'Drive-In Cafés & Modular Cafés',
+                  'Eco-Friendly Homestays & Boutique Resorts',
+                  'Customised Accommodation Solutions',
+                  'Integrated Modular Projects',
+                ].map((solution) => (
+                  <li
+                    key={solution}
+                    className="flex items-center gap-3 rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-sm font-semibold text-white"
+                  >
+                    <CheckCircle2 className="h-4.5 w-4.5 text-[#E8B85A] shrink-0" />
+                    <span>{solution}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

@@ -140,8 +140,8 @@ export default function Hero() {
 
         {/* Top Caption */}
         <div className="relative z-10 w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-5 md:pt-8 flex justify-center md:justify-end">
-          <div className="text-center md:text-right">
-            <p className="font-[family-name:var(--font-poppins)] text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-white drop-shadow-[0_2px_10px_rgba(6,34,41,0.9)] leading-relaxed">
+          <div className="inline-block rounded-xl border border-[#E8B85A]/45 bg-[#04241E]/80 px-4 py-2.5 text-center md:text-right backdrop-blur-md shadow-[0_8px_24px_rgba(4,36,30,0.45)]">
+            <p className="font-[family-name:var(--font-poppins)] text-[11px] sm:text-[13px] font-bold uppercase tracking-[0.2em] text-white leading-relaxed">
               PREFAB MODULAR STRUCTURES &amp;
               <br />
               STEEL INTEGRATION
@@ -181,9 +181,8 @@ export default function Hero() {
                 <Link
                   key={label}
                   href={href}
-                  className={`group flex flex-col items-center justify-center text-center gap-2 px-2 py-2 hover:bg-white/8 transition-colors ${
-                    idx < HERO_SERVICES.length - 1 ? 'border-r border-white/18' : ''
-                  }`}
+                  className={`group flex flex-col items-center justify-center text-center gap-2 px-2 py-2 hover:bg-white/8 transition-colors ${idx < HERO_SERVICES.length - 1 ? 'border-r border-white/18' : ''
+                    }`}
                 >
                   <Icon
                     className="h-7 w-7 text-[#E8B85A] group-hover:text-[#65BDF0] transition-colors shrink-0"
@@ -210,9 +209,8 @@ export default function Hero() {
                 <Link
                   key={label}
                   href={href}
-                  className={`group flex flex-col items-center justify-center text-center gap-2 px-2 py-2 hover:bg-white/8 transition-colors ${
-                    idx < 4 ? 'border-r border-white/15' : ''
-                  }`}
+                  className={`group flex flex-col items-center justify-center text-center gap-2 px-2 py-2 hover:bg-white/8 transition-colors ${idx < 4 ? 'border-r border-white/15' : ''
+                    }`}
                 >
                   <Icon
                     className="h-7 w-7 text-[#E8B85A] group-hover:text-[#65BDF0] transition-colors shrink-0"
@@ -229,9 +227,8 @@ export default function Hero() {
                 <Link
                   key={label}
                   href={href}
-                  className={`group flex flex-col items-center justify-center text-center gap-2 px-2 py-2 hover:bg-white/8 transition-colors ${
-                    idx < 3 ? 'border-r border-white/15' : ''
-                  }`}
+                  className={`group flex flex-col items-center justify-center text-center gap-2 px-2 py-2 hover:bg-white/8 transition-colors ${idx < 3 ? 'border-r border-white/15' : ''
+                    }`}
                 >
                   <Icon
                     className="h-7 w-7 text-[#E8B85A] group-hover:text-[#65BDF0] transition-colors shrink-0"

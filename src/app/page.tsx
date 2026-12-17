@@ -78,6 +78,7 @@ export default function HomePage() {
                     '/assets/images/intro-slide-2.jpg',
                     '/assets/images/intro-slide-3.jpg',
                     '/assets/images/intro-slide-4.jpg',
+                    '/assets/images/intro-slide-5.jpg',
                   ]}
                   alt="Modular architectural integration concepts"
                 />
@@ -102,7 +103,7 @@ export default function HomePage() {
                 transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-5 text-base sm:text-lg font-semibold text-[#123B5D] leading-relaxed"
               >
-                {COMPANY.turnkeyLead}
+                {COMPANY.designIntro}
               </motion.p>
               <motion.p
                 initial={{ opacity: 0, x: 40 }}
@@ -111,7 +112,7 @@ export default function HomePage() {
                 transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="mt-3 text-base text-[#263746]/85 leading-relaxed"
               >
-                {COMPANY.roleSummary} {COMPANY.extendedSummary}
+                {COMPANY.turnkeyLead} {COMPANY.roleSummary} {COMPANY.extendedSummary}
               </motion.p>
 
               <motion.div
@@ -230,11 +231,6 @@ export default function HomePage() {
                     <div className="absolute top-4 left-4 flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 text-[#123B5D] shadow-sm border border-[#65BDF0]/30">
                       <Icon className="h-5 w-5 text-[#C58A25]" />
                     </div>
-                    {cap.isSampleVisual && (
-                      <span className="absolute bottom-3 right-3 rounded-md bg-[#123B5D]/80 px-2.5 py-1 text-[10px] font-medium text-white">
-                        Illustrative Visual
-                      </span>
-                    )}
                   </div>
                   <div className="p-6 sm:p-7">
                     <h3 className="font-heading text-xl font-bold text-[#123B5D]">
@@ -595,12 +591,20 @@ export default function HomePage() {
                     <h4 className="font-heading text-xs font-bold uppercase tracking-wider text-[#123B5D]">
                       Email
                     </h4>
-                    <a
-                      href={COMPANY.contact.emailHref}
-                      className="mt-1 inline-block text-sm font-semibold text-[#123B5D] hover:text-[#C58A25] transition-colors"
-                    >
-                      {COMPANY.contact.email}
-                    </a>
+                    <div className="mt-1 flex flex-col gap-1">
+                      <a
+                        href={COMPANY.contact.emailHref}
+                        className="inline-block text-sm font-semibold text-[#123B5D] hover:text-[#C58A25] transition-colors"
+                      >
+                        {COMPANY.contact.email}
+                      </a>
+                      <a
+                        href={COMPANY.contact.secondaryEmailHref}
+                        className="inline-block text-sm font-medium text-[#263746]/85 hover:text-[#C58A25] transition-colors"
+                      >
+                        {COMPANY.contact.secondaryEmail}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

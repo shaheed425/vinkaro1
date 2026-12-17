@@ -8,9 +8,10 @@ import CTASection from '../../components/CTASection';
 import { COMPANY } from '../../data/company';
 
 export const metadata: Metadata = {
-  title: 'Customised Steel Structural Framework | VINKARO Modular Integration LLP',
+  title: 'Customised Steel Structural Framework',
   description:
     'Heavy-duty prefabricated modular steel structural framework in customised sizes designed for durability, dismantling, transport, and multi-site reuse.',
+  alternates: { canonical: '/steel-structures' },
 };
 
 interface BenefitItem {

@@ -13,7 +13,7 @@ const CATEGORIES = [
   'Prefabricated Cottages & Farmhouses',
   'Tourism & Hospitality Developments',
   'Modular Cafés & Commercial Spaces',
-  'Defence & Security Infrastructure',
+  'Arched Modular Cottages & Pods',
   'Institutional & Camp Accommodation',
   'Modular Toilets & Sanitation Facilities',
   'Site Offices & Industrial Facilities',

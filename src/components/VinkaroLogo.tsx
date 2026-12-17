@@ -11,16 +11,15 @@ interface VinkaroLogoProps {
 export default function VinkaroLogo({ variant = 'dark', className = '' }: VinkaroLogoProps) {
   return (
     <div
-      className={`inline-flex items-center select-none ${
-        variant === 'light' ? 'py-1' : ''
-      } ${className}`}
+      className={`inline-flex items-center select-none ${variant === 'light' ? 'py-1' : ''
+        } ${className}`}
     >
       <img
         src="/assets/logo/vinkaro-logo.png"
         alt="VINKARO Modular Integration LLP — Built on Trust, Designed for Life."
         loading="eager"
         decoding="async"
-        className="h-11 sm:h-13 w-auto object-contain"
+        className="h-10 sm:h-12 w-auto object-contain"
         style={{ imageRendering: 'auto' }}
       />
     </div>

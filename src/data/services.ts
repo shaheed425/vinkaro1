@@ -37,18 +37,18 @@ const projectArchedSteel = '/assets/images/projects/vinkaro-arched-steel-units.j
 
 export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
   {
-    id: 'defence-security-infra',
-    title: 'Defence & Security Infrastructure',
+    id: 'camp-house-infra',
+    title: 'Modular Camp House & Accommodation',
     description:
-      'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
+      'Prefabricated modular camp houses, workforce accommodation, staff quarters, and institutional support facilities built on elevated plinths for durability and rapid deployment.',
     image: projectPrefabAccommodation,
-    imageAlt: 'Prefabricated modular accommodation structure on elevated steel and concrete plinths',
+    imageAlt: 'Prefabricated modular camp house structure on elevated steel and concrete plinths',
     isSampleVisual: false,
     icon: 'Shield',
     highlights: [
-      'Modular accommodation & field shelters',
-      'Security shelters & guard rooms',
-      'Operational support facilities',
+      'Modular camp houses & staff quarters',
+      'Elevated plinth & structural base',
+      'Insulated panels & weather-resistant roof',
       'Site, safety & durability focus',
     ],
   },
@@ -105,6 +105,7 @@ export const INFRASTRUCTURE_CAPABILITIES: InfrastructureCapability[] = [
 const tinyHouse1 = '/assets/images/tiny-house-1.jpg';
 const tinyHouse2 = '/assets/images/tiny-house-2.jpg';
 const tinyHouse3 = '/assets/images/tiny-house-3.jpg';
+const tinyHouse4 = '/assets/images/tiny-house-4.jpg';
 const projectArchedPod = '/assets/images/projects/vinkaro-arched-pod-finished.jpg';
 
 export const CORE_SERVICES: CoreService[] = [
@@ -117,7 +118,7 @@ export const CORE_SERVICES: CoreService[] = [
     fullDescription:
       'Smart, stylish and affordable modular homes designed for anyone seeking comfortable, independent permanent living. Your Space. Your Comfort. Your Own Way of Living.',
     image: tinyHouse1,
-    images: [tinyHouse1, tinyHouse2, tinyHouse3, projectArchedPod],
+    images: [tinyHouse1, tinyHouse2, tinyHouse3, tinyHouse4, projectArchedPod],
     imageAlt: 'Smart, stylish and affordable modular tiny house for independent permanent living',
     isSampleVisual: false,
     highlights: [
@@ -186,23 +187,23 @@ export const CORE_SERVICES: CoreService[] = [
     idealFor: ['F&B brands', 'Retail entrepreneurs', 'Commercial plots'],
   },
   {
-    id: 'defence-security',
+    id: 'arched-modular-cottages',
     number: '05',
-    title: 'Defence & Security Infrastructure',
+    title: 'Arched Modular Cottages & Pods',
     shortDescription:
-      'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
+      'Factory-finished arched modular cottages and resort pods engineered for rapid crane-assisted installation, weather resilience, and immediate site readiness.',
     fullDescription:
-      'Prefabricated and modular accommodation, field shelters, security shelters, guard rooms and operational support facilities designed around specific site, safety and functional requirements.',
+      'Factory-finished arched modular cottages and resort pods engineered for rapid crane-assisted installation, insulated interiors, and durable steel-framed construction—ideal for resorts, homestays, and scenic retreats.',
     image: projectCraneInstallation,
-    imageAlt: 'Crane lifting and rapid site deployment of modular shelter units',
+    imageAlt: 'Crane lifting and site installation of an arched modular cottage unit',
     isSampleVisual: false,
     highlights: [
-      'Modular accommodation & field shelters',
-      'Security shelters & guard rooms',
-      'Operational support facilities',
-      'Site, safety & durability focus',
+      'Factory-finished arched cottage units',
+      'Rapid crane-assisted site installation',
+      'Insulated roof & weather-resilient shell',
+      'Ready for resorts, homestays & retreats',
     ],
-    idealFor: ['Defence establishments', 'Security agencies', 'Strategic sites'],
+    idealFor: ['Resort developers', 'Homestay owners', 'Farmhouse & retreat plots'],
   },
   {
     id: 'institutional-camp',

@@ -6,9 +6,10 @@ import ContactForm from '../../components/ContactForm';
 import { COMPANY } from '../../data/company';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | VINKARO Modular Integration LLP',
+  title: 'Contact Us',
   description:
     'Contact VINKARO Modular Integration LLP in Cochin, Kerala for modular construction, steel structural frameworks, and infrastructure project enquiries.',
+  alternates: { canonical: '/contact' },
 };
 
 export default function ContactPage() {
@@ -80,12 +81,20 @@ export default function ContactPage() {
                     <h3 className="font-heading text-xs font-bold uppercase tracking-wider text-[#123B5D]">
                       Email
                     </h3>
-                    <a
-                      href={COMPANY.contact.emailHref}
-                      className="mt-1 inline-block text-sm font-semibold text-[#123B5D] hover:text-[#C58A25] transition-colors"
-                    >
-                      {COMPANY.contact.email}
-                    </a>
+                    <div className="mt-1 flex flex-col gap-1">
+                      <a
+                        href={COMPANY.contact.emailHref}
+                        className="inline-block text-sm font-semibold text-[#123B5D] hover:text-[#C58A25] transition-colors"
+                      >
+                        {COMPANY.contact.email}
+                      </a>
+                      <a
+                        href={COMPANY.contact.secondaryEmailHref}
+                        className="inline-block text-sm font-medium text-[#263746]/85 hover:text-[#C58A25] transition-colors"
+                      >
+                        {COMPANY.contact.secondaryEmail}
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
