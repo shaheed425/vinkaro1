@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 import { COMPANY } from '../data/company';
 
 const SESSION_KEY = 'vinkaro_quick_enquiry_submitted';
@@ -87,7 +87,15 @@ export default function QuickEnquiryModal() {
       aria-labelledby="quick-enquiry-title"
     >
       <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-[#C9A44C]/40 bg-white shadow-2xl">
-        <div className="bg-gradient-to-r from-[#123B5D] to-[#0F5A46] px-5 py-4 text-white">
+        <div className="relative bg-gradient-to-r from-[#123B5D] to-[#0F5A46] px-5 py-4 text-white">
+          <button
+            type="button"
+            onClick={completeAndUnlock}
+            aria-label="Close quick enquiry popup"
+            className="absolute right-3.5 top-3.5 inline-flex h-8 w-8 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/40"
+          >
+            <X className="h-4.5 w-4.5" />
+          </button>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E6C675]">
             {COMPANY.shortName} Quick Enquiry
           </p>
